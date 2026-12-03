@@ -1,0 +1,6 @@
+date,trial,mode,audio_file,expected_cue,actual_transcript,selected_cue,similarity_score,sound_played,observed_issues
+2026-12-02,1,Microphone,demo_20261202_203933_779997.wav,C01,"Wait, I think I heard something just now.",C01,100.0,Yes,None
+2026-12-02,2,Microphone,demo_20261202_204253_286314.wav,NONE,I think we should go home now.,NONE,55.88,No,None
+2026-12-02,3,Prerecorded fallback,cue01.wav,C01,"Wait, I think I heard something just now.",C01,100.0,Yes,None
+2026-12-02,4,Microphone - video,demo_20261202_210100_182981.wav,C01,"Wait, I think I heard something just now.",C01,100.0,Yes,None
+2026-12-02,5,Microphone - video,demo_20261202_210123_727068.wav,NONE,I think we should go home now.,NONE,55.88,No,None

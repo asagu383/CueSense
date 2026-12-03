@@ -7,7 +7,7 @@ import sys
 
 from faster_whisper import WhisperModel
 from rapidfuzz import fuzz
-from demo_helpers import play_cue
+from demo_helpers import record_demo_clip, play_cue
 
 # Same cue lines and actions as the original CueSense script
 cues = {
@@ -50,37 +50,70 @@ def fuzzy_match(transcript, threshold=90):
     return best_cue, best_score
 
 
-# Choose one prerecorded WAV file
-if len(sys.argv) != 2:
-    raise SystemExit("Usage: python demo_cuesense.py path_to_audio.wav")
+# Choose microphone mode or prerecorded audio mode
+if len(sys.argv) > 2:
+    raise SystemExit(
+        "Usage: python demo_cuesense.py [path_to_audio.wav]"
+    )
 
-audio_file = Path(sys.argv[1])
+microphone_mode = len(sys.argv) == 1
 
-if not audio_file.is_file():
-    raise SystemExit(f"Audio file not found: {audio_file}")
+if not microphone_mode:
+    audio_file = Path(sys.argv[1])
 
-# Load the same ASR model and settings
+    if not audio_file.is_file():
+        raise SystemExit(f"Audio file not found: {audio_file}")
+
+# Load the same ASR model and settings once
+print("Loading speech recognition model...")
 model = WhisperModel("tiny.en", device="cpu", compute_type="int8")
 
-# Transcribe and combine all speech segments
-segments, info = model.transcribe(str(audio_file), language="en")
-transcript = " ".join(segment.text.strip() for segment in segments)
 
-# Normalize the transcript exactly as in the original script
-normalized_transcript = transcript.lower().translate(
-    str.maketrans("", "", string.punctuation)
-)
-normalized_transcript = " ".join(normalized_transcript.split())
+def process_audio(audio_file):
+    # Transcribe + combine all speech segments
+    segments, info = model.transcribe(
+        str(audio_file), language="en"
+    )
+    transcript = " ".join(
+        segment.text.strip() for segment in segments
+    )
 
-# Make one final fuzzy-matching decision
-fuzzy_cue, fuzzy_score = fuzzy_match(normalized_transcript)
-accepted_cue_id = cue_ids[fuzzy_cue]
+    # Normalize transcript
+    normalized_transcript = transcript.lower().translate(
+        str.maketrans("", "", string.punctuation)
+    )
+    normalized_transcript = " ".join(
+        normalized_transcript.split()
+    )
 
-print("Audio file:", audio_file.name)
-print("Transcription:", transcript)
-print("Fuzzy matching (90):", fuzzy_cue)
-print("Fuzzy cue ID:", accepted_cue_id)
-print("Best similarity score:", round(fuzzy_score, 2))
+    # Make 1 final fuzzy matching decision
+    fuzzy_cue, fuzzy_score = fuzzy_match(normalized_transcript)
+    accepted_cue_id = cue_ids[fuzzy_cue]
 
-# Call the playback helper once, after the final decision
-play_cue(accepted_cue_id)
+    print("Audio file:", audio_file.name)
+    print("Transcription:", transcript)
+    print("Fuzzy matching (90):", fuzzy_cue)
+    print("Fuzzy cue ID:", accepted_cue_id)
+    print("Best similarity score:", round(fuzzy_score, 2))
+
+    # Play sound once after the final decision
+    play_cue(accepted_cue_id)
+
+
+if microphone_mode:
+    print("\nCueSense - Microphone Demo")
+
+    while True:
+        audio_file = record_demo_clip()
+        process_audio(audio_file)
+
+        again = input("\nRecord another phrase? (y/n): ")
+
+        if again.strip().lower() != "y":
+            break
+
+    print("Demo finished.")
+
+else:
+    print("\nCueSense - Prerecorded Audio Demo")
+    process_audio(audio_file)
