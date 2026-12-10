@@ -77,6 +77,10 @@ The final evaluation used 12 separate test recordings consisting of 6 cue record
 
 These results are limited to a small dataset recorded by one speaker under relatively clean recording conditions.
 
+The frozen experimental version is preserved in [commit 19277ef](https://github.com/asagu383/CueSense/commit/19277efa6d6358084dc788640ac7183e7c01062a).
+
+The subsequent microphone and sound playback demonstration was developed separately and does not form part of the original experimental evaluation.
+
 ## 2. Microphone and Sound Playback Demonstration
 
 Updated: December 2, 2026
@@ -124,7 +128,16 @@ The additional demonstration dependencies include:
 
 A Windows computer, microphone, and audio output device are required.
 
-Place the footsteps WAV sound effect in `demo/sounds/footsteps.wav`.
+#### Sound Effect Setup
+
+To obtain the footsteps WAV sound effect:
+
+1. Download [Footsteps on Wood by DRAGON-STUDIO](https://pixabay.com/sound-effects/film-special-effects-footsteps-on-wood-397989/) from Pixabay
+2. Convert the downloaded audio to WAV format if necessary
+3. Create a `sounds` folder inside the `demo` folder if it doesn't already exist
+4. Save the WAV file as `footsteps.wav` inside the `sounds` folder
+
+The resulting file path should be `demo/sounds/footsteps.wav`
 
 ### Run the Microphone Demo
 
@@ -187,8 +200,11 @@ These trials are functional demonstration checks and are not part of the origina
 - `cuesense.py` - Main experimental evaluation program
 - `requirements.txt` - Evaluation dependencies
 - `clip_labels.csv` - Recording labels and dataset assignments
-- `dev_log.csv` - Development results
+- `development_log.csv` - Development results
+- `development_comparison.csv` - Development threshold comparison results
 - `test_log.csv` - Final evaluation results
+- `cue_matcher.py` and `transcribe_audio.py` - Earlier implementations retained for development history
+- WAV files - Development and test recordings
 
 ### Demo Folder
 
@@ -198,11 +214,20 @@ These trials are functional demonstration checks and are not part of the origina
 - `requirements-demo.txt` - Demo dependencies
 - `demo_environment.txt` - Installed demo package versions
 - `demo_log.csv` - Demo trial results
-- `demo_recordings/` - Locally generated mic recordings
-- `sounds/` - Demo sound effects
+- `demo_recordings/` - Locally generated mic recordings (not included in the repository)
+- `sounds/` - Locally stored sound effects (see Sound Effect Setup)
 
 ## Sound Attribution
 
-The footsteps sound effect was sourced from Pixabay:
+- Sound effect: [Footsteps on Wood](https://pixabay.com/sound-effects/film-special-effects-footsteps-on-wood-397989/)
+- Creator: DRAGON-STUDIO
+- Source: Pixabay
+- License: [Pixabay Content License](https://pixabay.com/service/license-summary/)
 
-[Footsteps on Wood](https://pixabay.com/sound-effects/film-special-effects-footsteps-on-wood-397989/)
+The sound effect is used for C01 in the CueSense demonstration.
+
+## Acknowledgements
+
+Thank you to my project supervisor, Jordan Kidney, for his guidance and feedback throughout the development of CueSense.
+
+The microphone recording and sound playback helper functions (`demo_helpers.py`) and their accompanying documentation were provided by Jordan and integrated into the existing CueSense implementation.
