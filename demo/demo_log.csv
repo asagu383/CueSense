@@ -4,3 +4,7 @@ date,trial,mode,audio_file,expected_cue,actual_transcript,selected_cue,similarit
 2026-12-02,3,Prerecorded fallback,cue01.wav,C01,"Wait, I think I heard something just now.",C01,100.0,Yes,None
 2026-12-02,4,Microphone - video,demo_20261202_210100_182981.wav,C01,"Wait, I think I heard something just now.",C01,100.0,Yes,None
 2026-12-02,5,Microphone - video,demo_20261202_210123_727068.wav,NONE,I think we should go home now.,NONE,55.88,No,None
+2026-12-09,6,Microphone - rehearsal,demo_20261209_224911_594196.wav,C01,"Wait, I think I heard something just now.",C01,100.0,Yes,"Sound playback reported but not audible due to incorrect audio output device. Changed Windows audio output to laptop speakers."
+2026-12-09,7,Microphone - rehearsal,demo_20261209_225018_715503.wav,C01,"Wait, I think I heard something just now.",C01,100.0,Yes,None
+2026-12-09,8,Microphone - rehearsal,demo_20261209_225200_004823.wav,NONE,I think we should go home now.,NONE,55.88,No,None
+2026-12-09,9,Prerecorded fallback - rehearsal,cue01.wav,C01,"Wait, I think I heard something just now.",C01,100.0,Yes,None
